@@ -1,0 +1,48 @@
+﻿<Window x:Class="BarborShop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BarborShop"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid >
+        
+        <StackPanel>
+            <Label Content="理髮師狀態:"/>
+            <Label Content="{Binding Barbor.BarborStateStr}" />
+            <Label Content="理髮椅狀態:" />
+            <Label Content="{Binding CustomerName}" />
+            <Label Content="等待椅" />
+            <ItemsControl ItemsSource="{Binding Chairs}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="{Binding Name}" />
+                            <Label Content="{Binding State}" />
+
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            <Label Content="客人名稱:" />
+            <TextBox Text="{Binding InputName}"/>
+            <Button Content="新增"  Command="{Binding AddCustomerCommand}" CommandParameter="{Binding InputName}"/>
+            <StackPanel x:Name="LogPanel" >
+                <ItemsControl ItemsSource="{Binding Logs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="{Binding Message}" />
+
+
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+        
+    </Grid>
+</Window>
